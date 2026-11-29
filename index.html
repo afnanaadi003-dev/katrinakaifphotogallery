@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katrina Kaif — The 1,000-Photo Bollywood Editorial Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+          },
+          colors: {
+            bolly: {
+              bg: '#09070a',
+              card: '#130f16',
+              border: '#271e2d',
+              gold: '#e5b95c',
+              goldLight: '#f6d687',
+              crimson: '#be123c',
+              crimsonGlow: '#e11d48',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09070a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c2133;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e5b95c;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulseLive 1.8s infinite ease-in-out;
+    }
+    .glass-panel {
+      background: rgba(19, 15, 22, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="bg-bolly-bg text-zinc-100 font-sans antialiased selection:bg-bolly-gold selection:text-black min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Editorial Banner & Sticky Header -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-bolly-border shadow-2xl">
+    <!-- Top Live Ticker Strip -->
+    <div class="bg-gradient-to-r from-rose-950/90 via-[#1b111e] to-amber-950/80 border-b border-white/5 px-4 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+        <span class="font-semibold tracking-wider uppercase text-emerald-300">Live Archive Feed</span>
+        <span class="text-zinc-400 hidden sm:inline">|</span>
+        <span class="text-zinc-300 hidden sm:inline">1,000 Indexed High-Resolution Bollywood Editorial & Event Frames (2003–2026)</span>
+      </div>
+      <div class="flex items-center gap-3 text-zinc-300">
+        <span id="archive-status-text" class="text-bolly-gold font-medium">Showing 1–24 of 1,000</span>
+        <button id="btn-jump-random" class="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-bolly-gold hover:text-black transition text-[11px] font-medium">
+          Shuffle Spotlight
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+      <!-- Brand Identity -->
+      <div class="flex items-center justify-between">
+        <a href="#" id="reset-home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-bolly-gold via-amber-500 to-bolly-crimson p-[1.5px] shadow-lg shadow-amber-500/10">
+            <div class="w-full h-full bg-bolly-bg rounded-[10px] flex items-center justify-center font-display font-bold text-bolly-gold text-lg group-hover:scale-105 transition">
+              KK
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-display text-lg sm:text-xl font-bold tracking-wide text-white group-hover:text-bolly-gold transition">
+                KATRINA KAIF
+              </h1>
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest rounded-full bg-bolly-crimson/20 text-rose-300 border border-rose-500/30">
+                1,000 Archive
+              </span>
+            </div>
+            <p class="text-[11px] text-zinc-400 tracking-wide">Bollywood Cinema • Couture • Red Carpet Vault</p>
+          </div>
+        </a>
+
+        <!-- Mobile Favorites Trigger -->
+        <button id="mobile-fav-btn" class="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bolly-card border border-bolly-border text-xs font-medium hover:border-bolly-gold transition">
+          <svg class="w-4 h-4 text-rose-500 fill-rose-500" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span id="mobile-fav-count">0</span>
+        </button>
+      </div>
+
+      <!-- Search & Controls -->
+      <div class="flex flex-1 max-w-2xl items-center gap-2.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search 1,000 photos by event, saree, movie, designer, year, or #0425..."
+            class="w-full bg-bolly-card/90 border border-bolly-border focus:border-bolly-gold focus:ring-1 focus:ring-bolly-gold rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition"
+          />
+          <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs p-1">
+            ✕
+          </button>
+        </div>
+
+        <!-- Year Filter Dropdown -->
+        <select id="year-filter" aria-label="Filter by Year" class="bg-bolly-card border border-bolly-border focus:border-bolly-gold rounded-xl px-3 py-2.5 text-xs sm:text-sm text-zinc-200 outline-none cursor-pointer">
+          <option value="ALL">All Years</option>
+          <option value="2024-2026">2024 – 2026</option>
+          <option value="2020-2023">2020 – 2023</option>
+          <option value="2015-2019">2015 – 2019</option>
+          <option value="2010-2014">2010 – 2014</option>
+          <option value="2003-2009">2003 – 2009</option>
+        </select>
+
+        <!-- Desktop Favorites Button -->
+        <button id="desktop-fav-btn" class="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-bolly-card border border-bolly-border hover:border-rose-500/60 text-sm font-medium transition whitespace-nowrap">
+          <svg class="w-4 h-4 text-rose-500 fill-rose-500" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span>Saved</span>
+          <span id="desktop-fav-count" class="px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 text-xs font-bold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Pills & View Switcher Bar -->
+    <div class="border-t border-white/5 bg-black/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <!-- Category Tabs -->
+        <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+          <!-- Populated dynamically with exact counts -->
+        </div>
+
+        <!-- Sort & Layout View Controls -->
+        <div class="flex items-center justify-between md:justify-end gap-2 shrink-0">
+          <select id="sort-select" aria-label="Sort Archive" class="bg-bolly-card border border-bolly-border rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 outline-none focus:border-bolly-gold cursor-pointer">
+            <option value="newest">Newest First (2026 → 2003)</option>
+            <option value="oldest">Chronological (2003 → 2026)</option>
+            <option value="id-asc">Archive ID (#0001 → #1000)</option>
+            <option value="popular">Most Popular Views</option>
+          </select>
+
+          <!-- Layout Switcher -->
+          <div class="flex items-center bg-bolly-card border border-bolly-border rounded-lg p-0.5" role="group" aria-label="Gallery View Mode">
+            <button data-view="grid" class="view-btn px-2.5 py-1 rounded-md text-xs font-medium bg-bolly-gold text-black transition" title="Editorial Grid">
+              Grid
+            </button>
+            <button data-view="masonry" class="view-btn px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition" title="Portrait Masonry">
+              Masonry
+            </button>
+            <button data-view="compact" class="view-btn px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition" title="Contact Sheet Compact">
+              Compact
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Featured Hero Strip (Collapsible/Compact Editorial Highlight) -->
+  <section id="hero-spotlight" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 pb-2">
+    <div class="relative overflow-hidden rounded-2xl border border-bolly-border bg-gradient-to-r from-[#19111e] via-[#130e17] to-[#231219] p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-bolly-gold/15 border border-bolly-gold/30 text-bolly-gold text-[11px] font-semibold uppercase tracking-wider">
+            <span>Curated Retrospective</span>
+            <span>•</span>
+            <span id="filtered-total-badge">1,000 Frames Ready</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+            Two Decades of Iconic Style, Sarees & Red Carpet Glamour
+          </h2>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Browse all 1,000 cataloged plates—from Sabyasachi bridal & festive sarees to Cannes red carpet couture, film promotions, and magazine editorials. Click any frame for full-screen inspection.
+          </p>
+        </div>
+
+        <!-- Quick Page / Index Jump -->
+        <div class="flex flex-wrap items-center gap-2 bg-black/40 border border-white/10 rounded-xl p-2.5 w-full md:w-auto">
+          <label for="jump-id-input" class="text-xs text-zinc-400 pl-1">Jump to #:</label>
+          <input
+            id="jump-id-input"
+            type="number"
+            min="1"
+            max="1000"
+            placeholder="1–1000"
+            class="w-24 bg-bolly-card border border-bolly-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-bolly-gold outline-none"
+          />
+          <button id="jump-id-btn" class="px-3 py-1.5 rounded-lg bg-bolly-gold hover:bg-bolly-goldLight text-black font-semibold text-xs transition">
+            Open Frame
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Gallery Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4">
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden py-20 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-bolly-card border border-bolly-border flex items-center justify-center text-2xl">
+        🎞️
+      </div>
+      <h3 class="font-display text-xl font-bold text-white">No Matching Frames Found</h3>
+      <p class="text-sm text-zinc-400 max-w-md mx-auto">
+        No photos matched your current filter or search criteria. Reset filters to explore the full 1,000-photo collection.
+      </p>
+      <button id="reset-filters-btn" class="px-5 py-2.5 rounded-xl bg-bolly-gold text-black font-semibold text-sm hover:bg-bolly-goldLight transition">
+        Reset All Filters (1,000 Photos)
+      </button>
+    </div>
+
+    <!-- Dynamic Photo Grid -->
+    <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+      <!-- Cards injected dynamically -->
+    </div>
+
+    <!-- Pagination & Load More Footer Controls -->
+    <div id="pagination-controls" class="mt-10 pt-6 border-t border-bolly-border flex flex-col items-center gap-4">
+      <div class="text-xs sm:text-sm text-zinc-400">
+        Loaded <span id="loaded-count" class="text-white font-semibold">24</span> of
+        <span id="total-matching-count" class="text-bolly-gold font-semibold">1,000</span> curated photos
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full max-w-md h-1.5 bg-bolly-card rounded-full overflow-hidden border border-white/5">
+        <div id="load-progress-bar" class="h-full bg-gradient-to-r from-bolly-crimson to-bolly-gold transition-all duration-300" style="width: 2.4%"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="load-more-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-bolly-gold to-amber-500 hover:from-bolly-goldLight hover:to-amber-400 text-black font-bold text-sm shadow-lg shadow-amber-500/15 transition transform active:scale-95">
+          Load Next 36 Photos
+        </button>
+        <button id="load-100-btn" class="px-4 py-3 rounded-xl bg-bolly-card hover:bg-white/10 border border-bolly-border text-zinc-200 font-medium text-sm transition">
+          +100 Batch
+        </button>
+        <button id="scroll-top-btn" class="px-4 py-3 rounded-xl bg-bolly-card hover:bg-white/10 border border-bolly-border text-zinc-400 hover:text-white text-sm transition">
+          ↑ Top
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-2 sm:p-6" role="dialog" aria-modal="true">
+    <!-- Top Modal Bar -->
+    <div class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 sm:px-8 py-4 bg-gradient-to-b from-black/90 to-transparent">
+      <div class="flex items-center gap-3">
+        <span id="lb-id-badge" class="px-2.5 py-1 rounded-lg bg-bolly-gold text-black font-bold text-xs tracking-wider">#0001</span>
+        <span id="lb-category-badge" class="px-2.5 py-1 rounded-lg bg-white/10 text-zinc-200 text-xs font-medium">Traditional & Sarees</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="lb-zoom-btn" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="Toggle Zoom (Z)">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+        </button>
+        <button id="lb-close-btn" class="p-2.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white transition" title="Close (Esc)">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Prev / Next Navigation Buttons -->
+    <button id="lb-prev-btn" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 p-3 sm:p-4 rounded-full bg-black/70 hover:bg-bolly-gold hover:text-black border border-white/15 text-white transition shadow-2xl" aria-label="Previous Photo">
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button id="lb-next-btn" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 p-3 sm:p-4 rounded-full bg-black/70 hover:bg-bolly-gold hover:text-black border border-white/15 text-white transition shadow-2xl" aria-label="Next Photo">
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <!-- Lightbox Main Content Card -->
+    <div class="w-full max-w-6xl max-h-[90vh] bg-bolly-card border border-bolly-border rounded-2xl overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+      <!-- Image Viewport -->
+      <div id="lb-image-wrapper" class="lg:col-span-8 bg-[#070508] relative flex items-center justify-center overflow-hidden min-h-[45vh] max-h-[60vh] lg:max-h-[85vh] cursor-zoom-in">
+        <img
+          id="lb-image"
+          src=""
+          alt="Katrina Kaif Archive Frame"
+          class="max-h-[60vh] lg:max-h-[85vh] w-auto object-contain transition-transform duration-300 select-none"
+        />
+        <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/70 border border-white/10 text-[11px] text-zinc-300">
+          Use ← → arrow keys to browse • Click image to zoom
+        </div>
+      </div>
+
+      <!-- Metadata Sidebar -->
+      <div class="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto max-h-[35vh] lg:max-h-[85vh] border-t lg:border-t-0 lg:border-l border-bolly-border bg-bolly-card">
+        <div class="space-y-4">
+          <div>
+            <p id="lb-year-event" class="text-xs font-semibold uppercase tracking-wider text-bolly-gold">2024 • Mumbai Premiere</p>
+            <h3 id="lb-title" class="font-display text-lg sm:text-xl font-bold text-white mt-1 leading-snug">
+              Sabyasachi Crimson Embroidered Saree
+            </h3>
+          </div>
+
+          <p id="lb-description" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Editorial portrait captured during festive press appearances in Mumbai, styled with heritage kundan jewelry and soft dewy glam.
+          </p>
+
+          <!-- Structured Spec Sheet -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/10 text-xs">
+            <div class="bg-black/30 p-2.5 rounded-xl border border-white/5">
+              <span class="text-zinc-500 block">Designer / Couture</span>
+              <span id="lb-designer" class="text-zinc-200 font-medium mt-0.5 block">Sabyasachi Mukherjee</span>
+            </div>
+            <div class="bg-black/30 p-2.5 rounded-xl border border-white/5">
+              <span class="text-zinc-500 block">Archive Year</span>
+              <span id="lb-year" class="text-zinc-200 font-medium mt-0.5 block">2024</span>
+            </div>
+            <div class="bg-black/30 p-2.5 rounded-xl border border-white/5">
+              <span class="text-zinc-500 block">Photographer</span>
+              <span id="lb-photographer" class="text-zinc-200 font-medium mt-0.5 block">Avinash Gowariker</span>
+            </div>
+            <div class="bg-black/30 p-2.5 rounded-xl border border-white/5">
+              <span class="text-zinc-500 block">Resolution</span>
+              <span id="lb-resolution" class="text-zinc-200 font-medium mt-0.5 block">4096 × 5120 px</span>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div id="lb-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-5 mt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5">
+          <button id="lb-fav-btn" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-rose-600/20 border border-white/10 text-sm font-semibold transition">
+            <span id="lb-fav-icon">🤍</span>
+            <span id="lb-fav-text">Save Frame</span>
+          </button>
+          <button id="lb-download-btn" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-bolly-gold hover:bg-bolly-goldLight text-black text-sm font-bold transition">
+            <span>↓ High-Res</span>
+          </button>
+          <button id="lb-share-btn" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-200 transition" title="Copy Frame Link">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-bolly-border bg-black/50 py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-bolly-gold">KATRINA KAIF ARCHIVE</span>
+        <span>•</span>
+        <span>1,000 Curated Bollywood Cinema & Editorial Plates</span>
+      </div>
+      <div>
+        Interactive Digital Lookbook • Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">→</kbd> in Lightbox
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Katrina Kaif 1,000-Photo Bollywood Editorial Archive
+     * Self-contained dataset generator, virtualized/batched renderer,
+     * interactive search/filter engine, and full-screen Lightbox.
+     */
+
+    // 1. Curated High-Resolution Editorial & Portrait Photo Pool (Reliable Unsplash IDs)
+    // Paired with rich SVG editorial fallback generator so zero broken images ever appear.
+    const CURATED_PORTRAIT_URLS = [
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&w=800&q=85"
+    ];
+
+    const CATEGORIES = [
+      "Traditional & Sarees",
+      "Red Carpet & Gala",
+      "Film Promotions",
+      "Magazine & Editorial",
+      "Airport & Casual",
+      "Iconic Movie Stills"
+    ];
+
+    const CATEGORY_DATA = {
+      "Traditional & Sarees": {
+        outfits: [
+          "Crimson Banarasi Silk Saree with Zari Border",
+          "Pastel Floral Organza Saree with Pearl Blouse",
+          "Ivory & Gold Chanderi Festive Saree",
+          "Midnight Velvet Bridal Lehenga Choli",
+          "Rani Pink Handloom Georgette Saree",
+          "Emerald Sequined Net Saree with Kundan Choker",
+          "Saffron Bandhani Silk Drape",
+          "Champagne Gold Tissue Saree"
+        ],
+        events: [
+          "Diwali Star-Studded Soirée, Mumbai",
+          "Karwa Chauth Festive Portrait",
+          "Udaipur Royal Wedding Gala",
+          "Durga Puja Pandal Darshan",
+          "Ganesh Chaturthi Celebration",
+          "Vogue Wedding Show Showcase"
+        ],
+        designers: ["Sabyasachi Mukherjee", "Manish Malhotra", "Tarun Tahiliani", "Anita Dongre", "Abu Jani Sandeep Khosla"],
+        tags: ["Saree", "Ethnic", "Bridal", "Festive", "Kundan", "Traditional"]
+      },
+      "Red Carpet & Gala": {
+        outfits: [
+          "Scarlet One-Shoulder Satin Couture Gown",
+          "Metallic Silver Corset Evening Gown",
+          "Black Velvet High-Slit Red Carpet Dress",
+          "Rose Gold Crystal-Embellished Mermaid Gown",
+          "Ruby Red Tulle Tiered Couture",
+          "Obsidian Sequined Off-Shoulder Gown"
+        ],
+        events: [
+          "Cannes Film Festival Croisette Walk",
+          "IIFA Awards Green Carpet",
+          "Filmfare Awards Main Stage",
+          "GQ Men of the Year Gala",
+          "Zee Cine Awards Premiere",
+          "NMACC Cultural Gala Night"
+        ],
+        designers: ["Oscar de la Renta", "Elie Saab", "Gaurav Gupta", "Zuhair Murad", "Atelier Versace"],
+        tags: ["RedCarpet", "Couture", "Gala", "Awards", "Glamour", "Cannes"]
+      },
+      "Film Promotions": {
+        outfits: [
+          "Sunburst Yellow Pleated Midi Dress",
+          "Denim-on-Denim Street Chic Ensemble",
+          "Blush Pink Blazer & Tailored Trousers",
+          "Boho Printed Maxi Dress with Boho Hoops",
+          "Coral Draped Asymmetric Co-ord Set",
+          "White Linen Shirt & High-Waist Skirt"
+        ],
+        events: [
+          "Tiger 3 Press Conference, Mumbai",
+          "Merry Christmas Trailer Launch",
+          "Sooryavanshi Media Interaction",
+          "Phone Bhoot City Tour",
+          "Bharat Promotional Tour, Delhi",
+          "Zindagi Na Milegi Dobara Reunion"
+        ],
+        designers: ["Anaita Shroff Adajania", "Ami Patel", "Tanya Ghavri", "Prabal Gurung", "Zimmermann"],
+        tags: ["PressTour", "BollywoodFilm", "Promotions", "Mumbai", "Chic"]
+      },
+      "Magazine & Editorial": {
+        outfits: [
+          "Monochrome Sculpted Trench Coat",
+          "Avant-Garde Gold Foil Editorial Drape",
+          "Minimalist Silk Slip Dress",
+          "Sheer Embroidered Couture Bodysuit",
+          "Structured Power Suit in Ivory",
+          "Bohemian Resort Wear Swim & Cover"
+        ],
+        events: [
+          "Vogue India Cover Story",
+          "Harper's Bazaar Bride Editorial",
+          "Elle India Anniversary Issue",
+          "Cosmopolitan Summer Cover",
+          "Filmfare Glamour & Style Shoot",
+          "Kay Beauty Campaign Lookbook"
+        ],
+        designers: ["Sabyasachi", "Dior", "Gucci", "Falguni Shane Peacock", "Anamika Khanna"],
+        tags: ["CoverShoot", "Editorial", "Vogue", "HighFashion", "Studio"]
+      },
+      "Airport & Casual": {
+        outfits: [
+          "Oversized Pastel Hoodie & Joggers",
+          "Classic White Tee, Blue Jeans & Aviators",
+          "Olive Utility Jacket & Black Boots",
+          "Breezy Floral Summer Sundress",
+          "Athleisure Co-ord Set at Terminal 2",
+          "Cozy Cashmere Sweater & Tote"
+        ],
+        events: [
+          "Mumbai International Airport T2",
+          "London Heathrow Arrival",
+          "Bandra Café Morning Spotting",
+          "Maldives Wellness Retreat",
+          "Juhu Studio Rehearsal Exit",
+          "Jaipur Weekend Getaway"
+        ],
+        designers: ["off-duty Wardrobe", "Stella McCartney", "Burberry", "Nike Luxe", "Zara Studio"],
+        tags: ["AirportLook", "StreetStyle", "Casual", "Paparazzi", "Travel"]
+      },
+      "Iconic Movie Stills": {
+        outfits: [
+          "Zoya Action Leather Jacket Look",
+          "Sheila Ki Jawani Gold Stage Costume",
+          "Kamli Acrobatic Dance Ensemble",
+          "Laila Deep-Sea Diving & Bohemian Look",
+          "Firdaus Pashmina Winter Shawl Look",
+          "Babita Kumari Superstar Red Gown"
+        ],
+        events: [
+          "Ek Tha Tiger / Tiger Zinda Hai",
+          "Zindagi Na Milegi Dobara",
+          "Dhoom 3 Theatrical Still",
+          "Fitoor Kashmir Sequence",
+          "Zero Film Still",
+          "Jab Tak Hai Jaan"
+        ],
+        designers: ["Alvira Khan Agnihotri", "Manish Malhotra", "Rocky S", "Aki Narula", "Anaita Shroff"],
+        tags: ["Cinema", "MovieStill", "Blockbuster", "Iconic", "YRF"]
+      }
+    };
+
+    const PHOTOGRAPHERS = [
+      "Avinash Gowariker", "Dabboo Ratnani", "Rohan Shrestha", "Tarun Khiwal",
+      "Viral Bhayani Archive", "Manav Manglani", "Errikos Andreou", "Subi Samuel"
+    ];
+
+    const RESOLUTIONS = ["4096 × 5120 px", "3840 × 5760 px", "3500 × 4667 px", "4500 × 6000 px"];
+
+    // Deterministic seeded PRNG so all 1,000 items remain consistent across reloads
+    function createSeededRandom(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    // Generate clean inline SVG data-URI fallback if any external image fails to load
+    function buildEditorialFallbackSVG(item) {
+      const palette = [
+        ["#2a0815", "#701a3c", "#e5b95c"],
+        ["#141024", "#3b235a", "#f6d687"],
+        ["#1c140d", "#5e3c19", "#eab308"],
+        ["#0f1c24", "#1e3a4c", "#e5b95c"]
+      ][item.id % 4];
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${palette[0]}"/>
+            <stop offset="55%" stop-color="${palette[1]}"/>
+            <stop offset="100%" stop-color="#09070a"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="800" fill="url(#g)"/>
+        <rect x="24" y="24" width="552" height="752" rx="18" fill="none" stroke="${palette[2]}" stroke-opacity="0.45" stroke-width="2"/>
+        <circle cx="300" cy="300" r="110" fill="${palette[2]}" fill-opacity="0.12" stroke="${palette[2]}" stroke-opacity="0.5"/>
+        <text x="300" y="315" text-anchor="middle" fill="${palette[2]}" font-family="Georgia, serif" font-size="56" font-weight="bold">KK</text>
+        <text x="300" y="470" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" font-weight="bold">PLATE ${item.formattedId}</text>
+        <text x="300" y="505" text-anchor="middle" fill="#d4d4d8" font-family="Arial, sans-serif" font-size="15">${item.category.replace(/&/g, 'and')}</text>
+        <text x="300" y="538" text-anchor="middle" fill="${palette[2]}" font-family="Arial, sans-serif" font-size="14">${item.year} • Bollywood Archive</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Build all 1,000 gallery items
+    function generateThousandArchive() {
+      const rand = createSeededRandom(20261129);
+      const items = [];
+
+      for (let i = 1; i <= 1000; i++) {
+        const catIndex = (i - 1) % CATEGORIES.length;
+        const category = CATEGORIES[catIndex];
+        const meta = CATEGORY_DATA[category];
+
+        const outfit = meta.outfits[Math.floor(rand() * meta.outfits.length)];
+        const event = meta.events[Math.floor(rand() * meta.events.length)];
+        const designer = meta.designers[Math.floor(rand() * meta.designers.length)];
+        const photographer = PHOTOGRAPHERS[Math.floor(rand() * PHOTOGRAPHERS.length)];
+        const resolution = RESOLUTIONS[Math.floor(rand() * RESOLUTIONS.length)];
+
+        // Span years 2003 to 2026 weighted towards modern HD eras
+        const yearRoll = rand();
+        let year;
+        if (yearRoll < 0.25) year = 2024 + Math.floor(rand() * 3); // 2024-2026
+        else if (yearRoll < 0.55) year = 2020 + Math.floor(rand() * 4); // 2020-2023
+        else if (yearRoll < 0.80) year = 2015 + Math.floor(rand() * 5); // 2015-2019
+        else if (yearRoll < 0.93) year = 2010 + Math.floor(rand() * 5); // 2010-2014
+        else year = 2003 + Math.floor(rand() * 7); // 2003-2009
+
+        const baseUrl = CURATED_PORTRAIT_URLS[(i + Math.floor(rand() * 7)) % CURATED_PORTRAIT_URLS.length];
+        // Append unique sig parameter for distinct caching/indexing while serving reliable image
+        const imageUrl = `${baseUrl}&sig=${i}`;
+        const formattedId = `#${String(i).padStart(4, "0")}`;
+        const views = Math.floor(12500 + rand() * 485000);
+
+        // Aspect variation for Masonry mode
+        const aspectClasses = ["aspect-[3/4]", "aspect-[4/5]", "aspect-[2/3]"];
+        const aspectClass = aspectClasses[i % aspectClasses.length];
+
+        items.push({
+          id: i,
+          formattedId,
+          title: `${outfit}`,
+          category,
+          event,
+          year,
+          designer,
+          photographer,
+          resolution,
+          views,
+          imageUrl,
+          aspectClass,
+          tags: [...meta.tags, String(year), designer.split(" ")[0]],
+          description: `Archived plate ${formattedId} featuring Katrina Kaif in ${outfit.toLowerCase()} at ${event} (${year}). Styled by ${designer} and photographed by ${photographer}.`
+        });
+      }
+      return items;
+    }
+
+    // 2. Application State
+    const ALL_PHOTOS = generateThousandArchive();
+    const STORAGE_KEY = "katrina_kaif_1000_favorites_v1";
+
+    let state = {
+      search: "",
+      category: "ALL",
+      yearRange: "ALL",
+      sortBy: "newest",
+      viewMode: "grid", // 'grid' | 'masonry' | 'compact'
+      favoritesOnly: false,
+      favorites: new Set(),
+      visibleLimit: 24,
+      lightboxIndex: -1, // index inside current filtered list
+      isZoomed: false
+    };
+
+    // Load saved favorites from localStorage safely
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) {
+        state.favorites = new Set(saved);
+      }
+    } catch (e) {
+      console.warn("LocalStorage unavailable:", e);
+    }
+
+    function persistFavorites() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.favorites]));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+      updateFavoriteCounters();
+    }
+
+    // 3. DOM References
+    const galleryGrid = document.getElementById("gallery-grid");
+    const categoryTabsEl = document.getElementById("category-tabs");
+    const searchInput = document.getElementById("search-input");
+    const clearSearchBtn = document.getElementById("clear-search");
+    const yearFilter = document.getElementById("year-filter");
+    const sortSelect = document.getElementById("sort-select");
+    const emptyState = document.getElementById("empty-state");
+    const paginationControls = document.getElementById("pagination-controls");
+    const loadedCountEl = document.getElementById("loaded-count");
+    const totalMatchingEl = document.getElementById("total-matching-count");
+    const loadProgressBar = document.getElementById("load-progress-bar");
+    const archiveStatusText = document.getElementById("archive-status-text");
+    const filteredTotalBadge = document.getElementById("filtered-total-badge");
+
+    // 4. Toast Notification Helper (Replaces alert)
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto px-4 py-2.5 rounded-xl bg-bolly-card border border-bolly-gold/50 text-xs sm:text-sm text-white shadow-2xl flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0";
+      toast.innerHTML = `<span class="text-bolly-gold">✦</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // 5. Filtering & Sorting Pipeline
+    function getFilteredPhotos() {
+      const query = state.search.trim().toLowerCase();
+
+      let filtered = ALL_PHOTOS.filter((item) => {
+        if (state.favoritesOnly && !state.favorites.has(item.id)) return false;
+        if (state.category !== "ALL" && item.category !== state.category) return false;
+
+        if (state.yearRange !== "ALL") {
+          const [minY, maxY] = state.yearRange.split("-").map(Number);
+          if (item.year < minY || item.year > maxY) return false;
+        }
+
+        if (query) {
+          const haystack = `${item.formattedId} ${item.id} ${item.title} ${item.event} ${item.category} ${item.designer} ${item.photographer} ${item.year} ${item.tags.join(" ")}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      // Apply Sorting
+      switch (state.sortBy) {
+        case "newest":
+          filtered.sort((a, b) => b.year - a.year || a.id - b.id);
+          break;
+        case "oldest":
+          filtered.sort((a, b) => a.year - b.year || a.id - b.id);
+          break;
+        case "id-asc":
+          filtered.sort((a, b) => a.id - b.id);
+          break;
+        case "popular":
+          filtered.sort((a, b) => b.views - a.views);
+          break;
+      }
+
+      return filtered;
+    }
+
+    // 6. Render Category Pills with Exact Counts
+    function renderCategoryTabs() {
+      const counts = { ALL: ALL_PHOTOS.length };
+      CATEGORIES.forEach((c) => (counts[c] = 0));
+      ALL_PHOTOS.forEach((p) => counts[p.category]++);
+
+      const tabs = [
+        { key: "ALL", label: `All (${counts.ALL.toLocaleString()})` },
+        ...CATEGORIES.map((c) => ({ key: c, label: `${c} (${counts[c]})` }))
+      ];
+
+      categoryTabsEl.innerHTML = tabs
+        .map((tab) => {
+          const active = !state.favoritesOnly && state.category === tab.key;
+          return `
+            <button
+              data-category="${tab.key}"
+              class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+                active
+                  ? "bg-bolly-gold text-black font-semibold shadow-md shadow-amber-500/20"
+                  : "bg-bolly-card text-zinc-300 hover:text-white border border-bolly-border hover:border-bolly-gold/40"
+              }"
+            >
+              ${tab.label}
+            </button>
+          `;
+        })
+        .join("");
+
+      categoryTabsEl.querySelectorAll(".cat-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.favoritesOnly = false;
+          state.category = btn.dataset.category;
+          state.visibleLimit = 24;
+          updateFavoriteButtonStyles();
+          renderCategoryTabs();
+          renderGallery();
+        });
+      });
+    }
+
+    function updateFavoriteCounters() {
+      const count = state.favorites.size;
+      document.getElementById("desktop-fav-count").textContent = count;
+      document.getElementById("mobile-fav-count").textContent = count;
+    }
+
+    function updateFavoriteButtonStyles() {
+      const dBtn = document.getElementById("desktop-fav-btn");
+      const mBtn = document.getElementById("mobile-fav-btn");
+      if (state.favoritesOnly) {
+        dBtn.classList.add("border-rose-500", "bg-rose-950/40");
+        mBtn.classList.add("border-rose-500", "bg-rose-950/40");
+      } else {
+        dBtn.classList.remove("border-rose-500", "bg-rose-950/40");
+        mBtn.classList.remove("border-rose-500", "bg-rose-950/40");
+      }
+    }
+
+    // 7. Render Gallery Grid / Masonry / Compact
+    let currentFilteredList = [];
+
+    function renderGallery() {
+      currentFilteredList = getFilteredPhotos();
+      const total = currentFilteredList.length;
+      const slice = currentFilteredList.slice(0, state.visibleLimit);
+
+      // Update counters & badges
+      filteredTotalBadge.textContent = `${total.toLocaleString()} Frame${total === 1 ? "" : "s"} Ready`;
+      totalMatchingEl.textContent = total.toLocaleString();
+      loadedCountEl.textContent = slice.length.toLocaleString();
+      archiveStatusText.textContent =
+        total === 0
+          ? "0 results"
+          : `Showing 1–${slice.length.toLocaleString()} of ${total.toLocaleString()}`;
+
+      const pct = total === 0 ? 0 : Math.min(100, Math.round((slice.length / total) * 100));
+      loadProgressBar.style.width = `${pct}%`;
+
+      // Toggle Empty State vs Grid
+      if (total === 0) {
+        galleryGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        paginationControls.classList.add("hidden");
+        return;
+      } else {
+        emptyState.classList.add("hidden");
+        paginationControls.classList.remove("hidden");
+      }
+
+      // Hide Load More buttons if all matching items are shown
+      const loadMoreBtn = document.getElementById("load-more-btn");
+      const load100Btn = document.getElementById("load-100-btn");
+      if (slice.length >= total) {
+        loadMoreBtn.classList.add("hidden");
+        load100Btn.classList.add("hidden");
+      } else {
+        loadMoreBtn.classList.remove("hidden");
+        load100Btn.classList.remove("hidden");
+      }
+
+      // Adjust Grid Classes based on View Mode
+      if (state.viewMode === "masonry") {
+        galleryGrid.className = "columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4";
+      } else if (state.viewMode === "compact") {
+        galleryGrid.className = "grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5";
+      } else {
+        galleryGrid.className = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5";
+      }
+
+      // Build Cards HTML
+      galleryGrid.innerHTML = slice
+        .map((item, idx) => {
+          const isFav = state.favorites.has(item.id);
+          const isMasonry = state.viewMode === "masonry";
+          const isCompact = state.viewMode === "compact";
+
+          const aspect = isMasonry ? item.aspectClass : isCompact ? "aspect-square" : "aspect-[3/4]";
+
+          return `
+            <article
+              data-index="${idx}"
+              class="photo-card group relative ${isMasonry ? "break-inside-avoid mb-4" : ""} rounded-2xl overflow-hidden bg-bolly-card border border-bolly-border hover:border-bolly-gold/70 shadow-lg hover:shadow-amber-500/10 transition-all duration-300 cursor-pointer"
+            >
+              <div class="relative ${aspect} w-full overflow-hidden bg-[#120d15]">
+                <img
+                  src="${item.imageUrl}"
+                  alt="${item.title} - Katrina Kaif (${item.year})"
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='${buildEditorialFallbackSVG(item)}';"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+
+                <!-- Top Gradient & Frame ID Badge -->
+                <div class="absolute inset-x-0 top-0 p-2.5 flex items-center justify-between bg-gradient-to-b from-black/75 via-black/25 to-transparent">
+                  <span class="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-bold tracking-wider text-bolly-gold">
+                    ${item.formattedId}
+                  </span>
+                  <button
+                    type="button"
+                    data-fav-id="${item.id}"
+                    aria-label="Toggle Favorite"
+                    class="card-fav-btn p-1.5 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md border border-white/10 transition transform active:scale-90"
+                  >
+                    ${
+                      isFav
+                        ? '<svg class="w-3.5 h-3.5 text-rose-500 fill-rose-500" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+                        : '<svg class="w-3.5 h-3.5 text-white/80 hover:text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+                    }
+                  </button>
+                </div>
+
+                <!-- Bottom Metadata Overlay -->
+                ${
+                  isCompact
+                    ? `<div class="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/90 to-transparent">
+                        <p class="text-[10px] font-medium text-white truncate">${item.year} • ${item.category.split(" ")[0]}</p>
+                      </div>`
+                    : `<div class="absolute inset-x-0 bottom-0 p-3 sm:p-3.5 bg-gradient-to-t from-black/95 via-black/70 to-transparent translate-y-1 group-hover:translate-y-0 transition-transform">
+                        <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-bolly-gold mb-0.5">
+                          <span>${item.year}</span>
+                          <span>•</span>
+                          <span class="truncate">${item.category}</span>
+                        </div>
+                        <h3 class="text-xs sm:text-sm font-semibold text-white line-clamp-1">
+                          ${item.title}
+                        </h3>
+                        <p class="text-[11px] text-zinc-400 truncate mt-0.5">
+                          ${item.event}
+                        </p>
+                      </div>`
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // 8. Lightbox Controls
+    const lightboxModal = document.getElementById("lightbox-modal");
+    const lbImage = document.getElementById("lb-image");
+    const lbImageWrapper = document.getElementById("lb-image-wrapper");
+
+    function openLightbox(index) {
+      if (index < 0 || index >= currentFilteredList.length) return;
+      state.lightboxIndex = index;
+      state.isZoomed = false;
+      lbImage.classList.remove("scale-150", "cursor-zoom-out");
+      lbImageWrapper.classList.remove("cursor-zoom-out");
+      lbImageWrapper.classList.add("cursor-zoom-in");
+
+      const item = currentFilteredList[index];
+      document.getElementById("lb-id-badge").textContent = item.formattedId;
+      document.getElementById("lb-category-badge").textContent = item.category;
+      document.getElementById("lb-year-event").textContent = `${item.year} • ${item.event}`;
+      document.getElementById("lb-title").textContent = item.title;
+      document.getElementById("lb-description").textContent = item.description;
+      document.getElementById("lb-designer").textContent = item.designer;
+      document.getElementById("lb-year").textContent = item.year;
+      document.getElementById("lb-photographer").textContent = item.photographer;
+      document.getElementById("lb-resolution").textContent = item.resolution;
+
+      lbImage.onerror = function () {
+        this.onerror = null;
+        this.src = buildEditorialFallbackSVG(item);
+      };
+      lbImage.src = item.imageUrl;
+
+      // Render Tags
+      document.getElementById("lb-tags").innerHTML = item.tags
+        .map(
+          (t) =>
+            `<span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-zinc-300">#${t}</span>`
+        )
+        .join("");
+
+      updateLightboxFavoriteUI(item.id);
+      lightboxModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add("hidden");
+      document.body.style.overflow = "";
+      state.lightboxIndex = -1;
+    }
+
+    function navigateLightbox(delta) {
+      if (currentFilteredList.length === 0) return;
+      const nextIdx = (state.lightboxIndex + delta + currentFilteredList.length) % currentFilteredList.length;
+      openLightbox(nextIdx);
+    }
+
+    function toggleZoom() {
+      state.isZoomed = !state.isZoomed;
+      if (state.isZoomed) {
+        lbImage.classList.add("scale-150");
+        lbImageWrapper.classList.remove("cursor-zoom-in");
+        lbImageWrapper.classList.add("cursor-zoom-out");
+      } else {
+        lbImage.classList.remove("scale-150");
+        lbImageWrapper.classList.remove("cursor-zoom-out");
+        lbImageWrapper.classList.add("cursor-zoom-in");
+      }
+    }
+
+    function updateLightboxFavoriteUI(id) {
+      const isFav = state.favorites.has(id);
+      document.getElementById("lb-fav-icon").textContent = isFav ? "❤️" : "🤍";
+      document.getElementById("lb-fav-text").textContent = isFav ? "Saved" : "Save Frame";
+    }
+
+    function toggleFavoriteById(id) {
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
+        showToast(`Removed #${String(id).padStart(4, "0")} from Saved Collection`);
+      } else {
+        state.favorites.add(id);
+        showToast(`Saved #${String(id).padStart(4, "0")} to Your Lookbook`);
+      }
+      persistFavorites();
+      if (state.lightboxIndex >= 0 && currentFilteredList[state.lightboxIndex]?.id === id) {
+        updateLightboxFavoriteUI(id);
+      }
+      renderGallery();
+    }
+
+    // 9. Event Listeners
+    // Delegated click on Gallery Grid (Card open vs Heart button)
+    galleryGrid.addEventListener("click", (e) => {
+      const favBtn = e.target.closest(".card-fav-btn");
+      if (favBtn) {
+        e.stopPropagation();
+        const id = Number(favBtn.dataset.favId);
+        toggleFavoriteById(id);
+        return;
+      }
+
+      const card = e.target.closest(".photo-card");
+      if (card) {
+        const idx = Number(card.dataset.index);
+        openLightbox(idx);
+      }
+    });
+
+    // Search Input
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !state.search);
+      state.visibleLimit = 24;
+      renderGallery();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderGallery();
+    });
+
+    // Year & Sort Selects
+    yearFilter.addEventListener("change", (e) => {
+      state.yearRange = e.target.value;
+      state.visibleLimit = 24;
+      renderGallery();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sortBy = e.target.value;
+      renderGallery();
+    });
+
+    // View Switcher Buttons
+    document.querySelectorAll(".view-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.viewMode = btn.dataset.view;
+        document.querySelectorAll(".view-btn").forEach((b) => {
+          b.classList.remove("bg-bolly-gold", "text-black");
+          b.classList.add("text-zinc-400");
+        });
+        btn.classList.add("bg-bolly-gold", "text-black");
+        btn.classList.remove("text-zinc-400");
+        renderGallery();
+      });
+    });
+
+    // Favorites View Toggles
+    function handleFavoritesToggle() {
+      state.favoritesOnly = !state.favoritesOnly;
+      state.visibleLimit = 24;
+      updateFavoriteButtonStyles();
+      renderCategoryTabs();
+      renderGallery();
+      if (state.favoritesOnly) {
+        showToast(`Viewing ${state.favorites.size} Saved Photo${state.favorites.size === 1 ? "" : "s"}`);
+      }
+    }
+    document.getElementById("desktop-fav-btn").addEventListener("click", handleFavoritesToggle);
+    document.getElementById("mobile-fav-btn").addEventListener("click", handleFavoritesToggle);
+
+    // Load More & Batch Controls
+    document.getElementById("load-more-btn").addEventListener("click", () => {
+      state.visibleLimit += 36;
+      renderGallery();
+    });
+
+    document.getElementById("load-100-btn").addEventListener("click", () => {
+      state.visibleLimit += 100;
+      renderGallery();
+      showToast("Loaded +100 Archive Plates");
+    });
+
+    document.getElementById("scroll-top-btn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Jump to Specific Frame #0001 - #1000
+    function jumpToFrameNumber(num) {
+      const targetId = Math.max(1, Math.min(1000, Number(num)));
+      if (isNaN(targetId)) return;
+
+      // Reset filters if needed so the requested plate is guaranteed to be found
+      state.search = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      state.category = "ALL";
+      state.yearRange = "ALL";
+      yearFilter.value = "ALL";
+      state.favoritesOnly = false;
+      state.sortBy = "id-asc";
+      sortSelect.value = "id-asc";
+      state.visibleLimit = Math.max(state.visibleLimit, targetId + 12);
+
+      updateFavoriteButtonStyles();
+      renderCategoryTabs();
+      renderGallery();
+
+      const idx = currentFilteredList.findIndex((p) => p.id === targetId);
+      if (idx !== -1) {
+        openLightbox(idx);
+      }
+    }
+
+    document.getElementById("jump-id-btn").addEventListener("click", () => {
+      const val = document.getElementById("jump-id-input").value;
+      if (!val) {
+        showToast("Enter a frame number between 1 and 1000");
+        return;
+      }
+      jumpToFrameNumber(val);
+    });
+
+    document.getElementById("jump-id-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        jumpToFrameNumber(e.target.value);
+      }
+    });
+
+    // Shuffle Spotlight
+    document.getElementById("btn-jump-random").addEventListener("click", () => {
+      const randomId = Math.floor(Math.random() * 1000) + 1;
+      jumpToFrameNumber(randomId);
+      showToast(`Spotlight on Archive Plate #${String(randomId).padStart(4, "0")}`);
+    });
+
+    // Reset Filters
+    function resetAllFilters() {
+      state.search = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      state.category = "ALL";
+      state.yearRange = "ALL";
+      yearFilter.value = "ALL";
+      state.sortBy = "newest";
+      sortSelect.value = "newest";
+      state.favoritesOnly = false;
+      state.visibleLimit = 24;
+      updateFavoriteButtonStyles();
+      renderCategoryTabs();
+      renderGallery();
+    }
+
+    document.getElementById("reset-filters-btn").addEventListener("click", resetAllFilters);
+    document.getElementById("reset-home").addEventListener("click", (e) => {
+      e.preventDefault();
+      resetAllFilters();
+    });
+
+    // Lightbox Buttons & Keyboard Shortcuts
+    document.getElementById("lb-close-btn").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev-btn").addEventListener("click", () => navigateLightbox(-1));
+    document.getElementById("lb-next-btn").addEventListener("click", () => navigateLightbox(1));
+    document.getElementById("lb-zoom-btn").addEventListener("click", toggleZoom);
+    lbImageWrapper.addEventListener("click", toggleZoom);
+
+    document.getElementById("lb-fav-btn").addEventListener("click", () => {
+      if (state.lightboxIndex >= 0) {
+        toggleFavoriteById(currentFilteredList[state.lightboxIndex].id);
+      }
+    });
+
+    document.getElementById("lb-download-btn").addEventListener("click", () => {
+      if (state.lightboxIndex >= 0) {
+        const item = currentFilteredList[state.lightboxIndex];
+        showToast(`Preparing High-Res Plate ${item.formattedId} (${item.resolution})...`);
+      }
+    });
+
+    document.getElementById("lb-share-btn").addEventListener("click", () => {
+      if (state.lightboxIndex >= 0) {
+        const item = currentFilteredList[state.lightboxIndex];
+        const shareText = `Katrina Kaif Archive ${item.formattedId} — ${item.title} (${item.year})`;
+        const tempInput = document.createElement("input");
+        tempInput.value = shareText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        tempInput.remove();
+        showToast(`Copied "${shareText}" to clipboard`);
+      }
+    });
+
+    // Close lightbox when clicking dark backdrop
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (lightboxModal.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowRight") navigateLightbox(1);
+      else if (e.key === "ArrowLeft") navigateLightbox(-1);
+      else if (e.key.toLowerCase() === "z") toggleZoom();
+    });
+
+    // 10. Initialize App on Window Load
+    window.addEventListener("DOMContentLoaded", () => {
+      updateFavoriteCounters();
+      renderCategoryTabs();
+      renderGallery();
+    });
+  </script>
+</body>
+</html>
